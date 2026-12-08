@@ -1,0 +1,154 @@
+{
+  "project_name": "VIRAT KOHLI – THE LEGEND",
+  "tagline": "18. One Nation. One Legacy. Countless Records.",
+  "theme_strategy": {
+    "default_mode": "dark",
+    "theme_toggle": "Available, but defaults to dark premium mode.",
+    "archetypes": {
+      "base": "LUXURY & SWISS HIGH-CONTRAST (Premium, Cinematic, Deep)",
+      "rcb_section": "THE PERFORMANCE PRO (Red, Gold, Black - High intensity)",
+      "india_section": "ELECTRIC & VIBRANT (India Blue, Bright Orange accents)"
+    }
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Anton, Impact, or Bebas Neue",
+      "style": "Cinematic, heavy, impact-driven, uppercase, tracking-tight",
+      "weights": ["400"]
+    },
+    "subheadings": {
+      "font_family": "Playfair Display or Cormorant Garamond",
+      "style": "Editorial, elegant, contrast to the heavy headings, italicized accents",
+      "weights": ["400", "600", "700"]
+    },
+    "body": {
+      "font_family": "Outfit, Manrope, or Inter",
+      "style": "Clean, highly readable, geometric sans",
+      "weights": ["300", "400", "500"]
+    },
+    "mono": {
+      "font_family": "JetBrains Mono or IBM Plex Mono",
+      "style": "Used for stats, numbers, and data tables",
+      "weights": ["400", "500"]
+    },
+    "hierarchy_rules": "H1 max text-5xl to text-7xl fluid for big hero numbers. Use text-shadow on hero images. Tight letter spacing for headings. Small uppercase wide-tracking overlines (tracking-[0.2em]). Do not use generic sans for headings."
+  },
+  "colors": {
+    "base": {
+      "background": "#050505",
+      "surface": "#111111",
+      "surface_glass": "rgba(17, 17, 17, 0.7)",
+      "border": "rgba(255, 255, 255, 0.1)",
+      "text_primary": "#F5F5F5",
+      "text_secondary": "#A1A1AA"
+    },
+    "accents": {
+      "gold_primary": "#D4AF37",
+      "gold_metallic": "linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C)",
+      "red_deep": "#8B0000",
+      "red_rcb": "#D11920",
+      "blue_india": "#0039A6",
+      "orange_india": "#FF9933"
+    }
+  },
+  "layouts": {
+    "grid_system": "Bento Grid Mode A (Tetris) for marketing/biography pages, High Density Grid (Mode B) for stats and data tables.",
+    "spacing": "Generous spacing. p-8 to p-16 for main sections. gap-8 for grids.",
+    "hero": "Full viewport height. 100vh. Dark gradient overlay bg-black/50 to bg-black/70. Large central typography.",
+    "navigation": "Grouped mega-menu, glassmorphism header. Fixed/sticky z-50. Mobile hamburger menu. Breadcrumbs for nested pages."
+  },
+  "components": {
+    "cards": "Crystal Glassmorphism (bg-white/5 or bg-black/60 with backdrop-blur-xl), 1px subtle inner border border-white/10. Optional glowing hover effect.",
+    "buttons": "Pill-shaped or sharp rectangular with 1px gold/red border. Hover: fill and text color change.",
+    "data_tables": "Shadcn UI tables, dark mode optimized. Sticky headers. Compact spacing for stats.",
+    "charts": "Recharts with dark mode colors (Gold/Red/Blue series). Minimal grid lines (border-white/5). Custom tooltip with blur.",
+    "modals": "Shadcn Dialog for Gallery Lightbox and Quick Stats. Dark overlay (bg-black/80).",
+    "component_path": "/app/frontend/src/components/ui/"
+  },
+  "motion": {
+    "framer_motion": "Used extensively for scroll-reveal, counter animation, page transitions.",
+    "hover_states": "Scale up slightly (scale-105), border color illuminate, subtle glow drop-shadow.",
+    "page_transitions": "Fade in, slide up (cinematic documentary feel).",
+    "skeleton_loaders": "Shimmer effect on deep gray backgrounds."
+  },
+  "visual_enhancers": {
+    "particle_effects": "Use tsparticles or framer-motion for subtle golden dust or sparks in the hero and RCB sections.",
+    "backgrounds": "Grain/noise texture overlay on top of solid colors to remove digital flatness.",
+    "glow": "Subtle radial gradients behind main numbers (like 18)."
+  },
+  "pages_structure": [
+    "Home: Hero 'VIRAT KOHLI', '18', animated tagline, CTAs, career overview dashboard, 'THE JOURNEY OF NUMBER 18' timeline",
+    "Biography: Documentary feel, family profiles",
+    "Format Dashboards: Test, ODI, T20I dashboards",
+    "Milestones: Century archive 'THE 100 CLUB' (searchable/filterable table + charts), Half-centuries",
+    "Teams: RCB Legacy (season timeline, 2016 special, 2025 title, love story), India Theme Sections (World Cups, Asia Cup, ICC events)",
+    "Iconic Moments: Pakistan 2022 MCG cinematic page 'THE NIGHT THAT DEFIED IMPOSSIBLE' (over-by-over timeline, 'THE SIX THAT STOPPED TIME', worm chart), Chase Master, Rivalries",
+    "Stats & Records: Captaincy, Domestic, Records (encyclopedia feel, status badges), Match archive, Statistics Lab (compare)",
+    "Media: Awards gallery, Iconic innings gallery, Gallery (lightbox), Videos (official links)",
+    "Misc: Fitness, Jerseys, Partnerships, Quiz/Trivia with badges, Admin data editor"
+  ],
+  "images": {
+    "strategy": "Stock stadium, cricket atmosphere, equipment, and fans. No real Kohli photos due to copyright.",
+    "urls": [
+      {
+        "category": "Hero / Night Matches",
+        "url": "https://images.pexels.com/photos/32945758/pexels-photo-32945758.jpeg",
+        "description": "Eden Gardens at twilight with striking floodlights"
+      },
+      {
+        "category": "Team India / MCG 2022",
+        "url": "https://images.pexels.com/photos/15862398/pexels-photo-15862398.jpeg",
+        "description": "Fans waving Indian flag at MCG"
+      },
+      {
+        "category": "General Cricket / Batting",
+        "url": "https://images.unsplash.com/photo-1779488389208-fd2dd9550919",
+        "description": "Batsman playing shot (Use for Chase Master)"
+      },
+      {
+        "category": "Stadium Crowd / Legacy",
+        "url": "https://images.pexels.com/photos/36741131/pexels-photo-36741131.jpeg",
+        "description": "Vibrant cricket match at Narendra Modi Stadium with packed crowd"
+      },
+      {
+        "category": "Awards / Records",
+        "url": "https://images.pexels.com/photos/6532362/pexels-photo-6532362.jpeg",
+        "description": "Golden trophies for Awards section"
+      },
+      {
+        "category": "Pitch / Stumps",
+        "url": "https://images.unsplash.com/photo-1759733841123-b8e1d75ee45c",
+        "description": "Cricket stumps on grassy field"
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure text over images has dark gradients behind it. Use text-shadow on hero text.",
+    "interactions": "All interactive and key informational elements MUST include a data-testid attribute.",
+    "focus": "Clear focus rings on interactive elements."
+  },
+  "instructions_to_main_agent": [
+    "Build 'VIRAT KOHLI – THE LEGEND' multi-page web application. Use .js/.jsx files as specified.",
+    "Strictly follow the Dark premium theme, avoiding bright white backgrounds.",
+    "Use Framer Motion for cinematic scroll animations, staggered list reveals, and animated number counters.",
+    "Implement all pages mentioned in 'pages_structure', including Cmd+K global search and Admin data editor.",
+    "For stats and encyclopedic records, use Shadcn tables and Recharts for interactive charts.",
+    "Ensure the RCB section and Team India sections have distinct thematic colors (RCB: Red/Gold/Black; India: India Blue/Orange).",
+    "All navigation should be inside a Grouped Mega-Menu, not a crowded navbar. Include mobile hamburger menu.",
+    "The 'Night That Defied Impossible' page MUST feel cinematic (over-by-over timeline, worm chart).",
+    "Use data-testid on all interactive elements.",
+    "No placeholder images. Use only the provided image URLs."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not use generic centered layouts or simplistic gradients.",
+    "Avoid the 'AI slop' aesthetic by ensuring high contrast, clean typography, and layered depth (glass-morphism, z-index).",
+    "Never apply `transition: all`. Target specific properties.",
+    "Do not add `.App { text-align: center; }`.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Use `sonner` for toast notifications.",
+    "NEVER use placeholder image URLs. Use the provided stock image URLs instead.",
+    "Use Lucide React or Phosphor Icons. Do NOT use emojis for icons.",
+    "DO NOT use completely transparent backgrounds in headers or overlays; always apply blur or semi-solid color.",
+    "GENERAL UI UX DESIGN GUIDELINES: Maintain optical alignment, accessible contrast, responsive font scaling, and robust interaction feedback."
+  ]
+}

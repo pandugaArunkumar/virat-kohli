@@ -1,0 +1,57 @@
+{
+  "summary": "First full pass over backend and frontend. Backend: 18 of 19 pytest checks pass. The only failure is a 500 on bad numeric query params. Frontend: all 33 routes load and nearly every flow in the review request works: hero CTAs, overview counters (28,601 / 86), format cards, timeline modal, mega-menu, mobile menu, breadcrumbs, Ctrl+K search (Pakistan/Adelaide/2016), theme toggle that persists, centuries table (86 rows, 7 filters, sort, pagination, row modal, milestones 1/50/86, 9 charts), half-centuries and matches tables (runs band and match-winning filters), Test/ODI/T20I pages (stats, captaincy, statsguru links open in new tab), RCB (19 season chips, special cards for 2016/2025/2026, season pages with prev/next and the 1999 not-found state), IPL table and records, Pakistan 2022 (stories, overs 17-20, ball-by-ball stepper, tabs, video link), World Cups/Asia Cup/ICC/Domestic, Records category chips and status badges, Awards (28), Captaincy chart, Iconic filters, Chase Master stats and table, Rivalries selects, Partnerships, Fitness steps, Jerseys, Gallery filters and lightbox, Videos filters, all 8 Stats Lab modes and controls, Quiz (explanations, score, badge toast), timeline challenge, guest bookmarks and quiz in localStorage, Google login redirect, seeded-session auth (Welcome shown, bookmark and quiz saved via /api/me/*, logout ends the session), and the Admin flow (wrong-password error, 25 collection chips, create/edit/delete a TEST item checked through the API). No page overflows sideways at 390px. Problems found are mostly design: light-mode contrast and the mobile menu panel.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/content/{col}?year=abc (also skip, limit, runs_min)", "issue": "int() on raw query params is not guarded, so a non-numeric value raises ValueError and returns 500. Should return 400/422."},
+      {"endpoint": "PUT /api/admin/content/{col}/{id}", "issue": "Body is an unvalidated dict and the call uses replace_one, so a partial body silently drops every other field of a seeded record. Every save also bumps meta.data_updated to today's date (side effect, intended or not)."},
+      {"endpoint": "DELETE /api/admin/content/{col}/{id}", "issue": "Returns {ok:true} even when nothing was deleted (no 404)."},
+      {"endpoint": "GET /api/auth/me", "issue": "Returns 401 for every guest page load, so each page shows 2 console errors ('Failed to load resource 401'). The review asks for no console errors; returning 200 {user:null} for guests would fix this."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Mobile menu (Navbar.jsx line 84)", "issue": "The panel is max-h-[80vh] with bg-base/95, so the hero and its CTA (hero-cta-iconic) show below and through it. The Moments group's links sit right at the panel's bottom edge, with the page CTA visible beneath them (they can still be reached by scrolling inside the panel). Body scroll is not locked. Make the panel full height (100dvh minus header), opaque, and lock body scroll.", "selector": "[data-testid=mobile-menu]", "priority": "MEDIUM"},
+      {"component": "Stats Lab, Year vs Year mode", "issue": "The year list and Trend line come only from years that have centuries, so 2020 and 2021 are missing. The line jumps from 2019 to 2022 and hides the century drought. Build the full year range and fill 0s.", "selector": "[data-testid=lab-y1]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Global search, selecting a century or innings result", "issue": "Picking a specific result (e.g. '116 vs Australia, Adelaide 2012') goes to /centuries?q=Australia, which lists every Australia century instead of the one picked. Consider deep-linking to the record (?id=) and opening century-modal.", "affected_selectors": ["[data-testid^=search-result-]"]},
+      {"flow": "Guest to signed-in", "issue": "Guest bookmarks and quiz results in localStorage (kk-fan-v1) are not merged into the account after Google sign-in, so the guest's progress disappears from the profile.", "affected_selectors": ["[data-testid=login-btn]"]},
+      {"flow": "Bookmark and quiz when signed in", "issue": "toggleBookmark and recordQuiz in AuthContext have no try/catch. If the session has expired (401) the promise rejection goes unhandled and the user gets no error toast.", "affected_selectors": ["[data-testid^=bookmark-]"]},
+      {"flow": "Iconic page", "issue": "The iconic-open-* links go to the generic format page (e.g. /test), not to the specific innings.", "affected_selectors": ["[data-testid^=iconic-open-]"]}
+    ],
+    "design_issues": [
+      {"screen": "Home in light mode", "issues": ["The navbar is transparent over the dark hero image and its text is dark grey (rgba(18,18,18,.75)), so the brand name and nav labels are almost invisible."]},
+      {"screen": "RCB in light mode", "issues": ["The page stays dark red while the season chips use dark-grey text: very low contrast.", "The season card turns a translucent pinkish grey with white and gold text, which is hard to read.", "The active nav item 'IPL & RCB' is gold on the white navbar: low contrast."]},
+      {"screen": "Centuries and Matches tables in light mode", "issues": ["Light-green 'WON' and gold numbers have weak contrast on white."]},
+      {"screen": "Inner pages", "issues": ["There is a large empty gap (about 150px) between the hero and the first section, and between sections, on /centuries, /matches, /rcb and /pakistan-2022. These look like Reveal/whileInView spacers."]},
+      {"screen": "Gallery lightbox", "issues": ["ArrowLeft/ArrowRight keys do nothing; only the buttons work. Escape does close it."]},
+      {"screen": "RCB H1", "issues": ["The franchise is 'Royal Challengers Bengaluru' since 2024. The page says 'Bangalore', while the iplt20 source link already uses 'bengaluru'."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_kohli_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Guard int() parsing of year/skip/limit/runs_min in list_content and return 400 instead of 500",
+    "Fix light-mode contrast: Home navbar over the hero, RCB chips and season card, active nav gold on white, WON/gold text in tables",
+    "Make the mobile menu full height and opaque, and lock body scroll while it is open",
+    "Avoid the guest 401 console noise from /api/auth/me (return 200 null, or ignore it on the client)",
+    "Fill year gaps (2020, 2021) in the Stats Lab year mode and trend line",
+    "Optional: deep-link search results to the specific century/innings; merge guest localStorage into the account on login; add try/catch and error toasts to the bookmark/quiz API calls; validate the admin upsert body (Pydantic or a merge with $set)"
+  ],
+  "critical_code_review_comments": [
+    "server.py: CORS uses allow_origin_regex='.*' with allow_credentials=True. Any origin can make credentialed requests and read /api/me/fan. Restrict it to the frontend origin taken from env.",
+    "server.py seed(): when SEED_VERSION changes, delete_many({}) runs on every content collection and wipes all admin edits. Document this or upsert by id instead.",
+    "server.py admin_upsert: replace_one with an unvalidated dict. Changing 'id' in the JSON editor creates a duplicate rather than renaming the record.",
+    "Admin.jsx del(): no try/catch. The Delete button also shows for an unsaved 'new-item'.",
+    "DataTable.jsx: page is not reset when the sort changes (minor). The search placeholder always says 'opponent, venue, competition' even on the IPL seasons table.",
+    "CommandSearch.jsx: an /api/search failure is swallowed with no error state. cmdk's built-in filtering on CommandItem value can hide backend matches on fields that are not in title/subtitle (e.g. competition, summary); consider shouldFilter={false} for result groups."
+  ],
+  "updated_files": ["/app/backend/tests/test_kohli_api.py"],
+  "success_rate": {"backend": "95% (18/19)", "frontend": "~95% of the requested functional flows pass; the failures are design/contrast issues"},
+  "test_credentials": "Admin password from /app/memory/test_credentials.md works. Fan auth: a TEST_ user and session were seeded per /app/auth_testing.md and then deleted.",
+  "seed_data_creation": "Created a TEST_user_* user and session (removed; logout deleted the session), plus the videos records TEST_api_item and TEST_ui_item (both deleted, confirmed 404). Admin PUTs moved meta.data_updated to 2026-11-19; I reset it to the seed value 2026-11-04. No seeded content was changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the backend tests with: cd /app/backend && REACT_APP_BACKEND_URL=<url> ADMIN_KEY=<admin pw> TEST_SESSION=<seeded token> python -m pytest tests/test_kohli_api.py. pytest.ini adds xdist, so don't pass -p no:xdist. Any admin PUT bumps meta.data_updated; reset it to DATA_UPDATED from seed_data.py afterwards. Gaps: the real Google OAuth callback (#session_id) was not exercised end to end; desktop light mode was only checked on Home, Centuries and RCB; tablet width was not tested.",
+  "rca of the issue": "The 500 comes from int(v) in list_content on non-numeric query params. The light-mode contrast problems come from themed text tokens (text-ink, text-dim) switching to dark colours while some sections (Home hero, RCB) keep forced dark backgrounds."
+}

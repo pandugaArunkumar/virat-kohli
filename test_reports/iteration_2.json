@@ -1,0 +1,40 @@
+{
+  "summary": "Retest of the iteration_1 fixes plus a regression pass. Backend: 23/23 pytest pass (int params now give 400, guest /auth/me gives 200 null, admin PUT merges with $set, DELETE of an unknown id gives 404, session fan flow works). Frontend: guest pages show no 401 or console errors. In light mode the navbar is opaque (rgba(246,243,236,.92)) with dark text, and the heroes, RCB and Pakistan 2022 pages stay dark with light text. RCB chips and the season card are readable in light mode. Stats Lab year mode has 2009-2026 with 2020/2021 at 0 and the trend line has no gaps. Search for 'Adelaide' shows all 14 server results; picking a century opens /centuries?id=ton-test-7 with the matching modal (#28, 115 vs Australia). Guest merge works: 2 bookmarks and 1 quiz were posted, the toast 'Your guest progress was saved to your account' showed, kk-fan-v1 was cleared, and a reload did not post duplicates. With mocked 500s, bookmark and quiz calls show error toasts and no unhandled rejection. Admin UI: wrong-password toast, Delete hidden for an unsaved new item, Save, Invalid JSON toast, Delete error toast (mocked 404) and Delete all work. Regression passed for centuries filters/search/sort/pagination/modal, RCB season pages, Pakistan overs and the quiz. One fix still fails: the mobile menu does not scroll, so its lower groups cannot be reached.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/admin/content/{col}/{id}", "issue": "Body is an untyped dict with no schema validation (only _id is stripped). Works, but any keys can be written."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Navbar mobile menu", "issue": "framer-motion animate={{height:'auto'}} leaves an inline style height:auto that overrides the h-[calc(100dvh-4rem)] class. Measured at 390x844: menu height 1008px from top 64, scrollHeight == clientHeight so it never scrolls, and body overflow is hidden. The last link (mobile-link-my-fan-profile, y=992) is off-screen and cannot be clicked, so the IPL & RCB and Fan Zone groups are unreachable. Tablet 768x1024 is also affected because the menu is xl:hidden and 1072px > 1024. Fix: animate opacity/y only, or use animate={{height:'calc(100dvh - 4rem)'}} / style maxHeight.", "selector": "[data-testid='mobile-menu']", "priority": "HIGH"},
+      {"component": "Centuries modal deep-link", "issue": "Closing the modal does not remove ?id= from the URL. Picking the same century in search again does not reopen the modal (params unchanged). A react-query refetch that changes rows would reopen it, because the effect depends on [params, rows]. Clear the param on close (setSearchParams).", "selector": "[data-testid='century-modal']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Pakistan 2022 page and page heroes in light mode", "issues": ["Dark sections still use the darkened light-mode gold rgb(150,112,18) on near-black rgb(3,6,15): about 4.4:1, under AA for the small eyebrow text, over 20 chip and '16 runs'. RCB overrides gold to rgb(230,190,80); do the same for the Pakistan page and PageHero."]},
+      {"screen": "Stats Lab / Centuries filters", "issues": ["Native <select> elements are used instead of shadcn Select. Works, but looks inconsistent with the theme."]},
+      {"screen": "Error toasts", "issues": ["Bookmark and quiz failure toasts always say 'please sign in again', even for 500/network errors."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_kohli_api.py", "/app/test_reports/pytest/pytest_results_iter2.xml"],
+  "action_items": [
+    "Fix the mobile menu height: remove height:'auto' from the framer animate or animate to calc(100dvh - 4rem) so the menu scrolls and every group is reachable at 390px and 768px",
+    "Clear the ?id= search param when the century modal closes",
+    "Use bright gold on the dark Pakistan 2022 page and PageHero in light mode, as RCB does"
+  ],
+  "critical_code_review_comments": [
+    "Navbar.jsx: the motion.div height animation overrides the Tailwind height class (root cause of the mobile menu bug)",
+    "AuthContext.loadFan: guest merge uses Promise.all. If one POST fails after the quiz POSTs succeed, localStorage is kept and the next login re-posts the quizzes, creating duplicates. Also, if /me/fan throws inside checkAuth, the catch sets the user to null even though they are logged in.",
+    "Centuries.jsx: the deep-link effect does not clear the param, so the modal can reopen unexpectedly",
+    "StatsLab.jsx: the useMemo deps omit `years` (eslint disabled). It works today because years derives from t.items."
+  ],
+  "updated_files": ["/app/backend/tests/test_kohli_api.py"],
+  "success_rate": {"backend": "100% (23/23)", "frontend": "~92% (only the mobile menu fix failed)"},
+  "test_credentials": "Admin password from /app/memory/test_credentials.md works. Google sessions were seeded per /app/auth_testing.md and deleted afterwards.",
+  "seed_data_creation": "Created 2 TEST users/sessions (test-user-1795124529995, test-user-merge-1795124923172) plus their bookmarks and quiz results; all deleted by user_id. Admin TEST_api_item and TEST_ui_item video records were created and deleted. meta.data_updated reset to 2026-11-04.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && REACT_APP_BACKEND_URL=<url> ADMIN_KEY=<pw> TEST_SESSION=<token> python -m pytest tests/test_kohli_api.py. Editing files under /app/backend/tests triggers a backend hot-reload, so wait a few seconds before running. Reset meta.data_updated to 2026-11-04 after admin tests. Python urllib gets a 403 from the preview URL; fetch through the page or use requests. To check the mobile menu fix: at 390x844, mobile-menu clientHeight should be about 780 and scrollable, and mobile-link-my-fan-profile should be clickable. The quiz Next button animates, so use force clicks with about 600ms waits. Not tested: the real Google OAuth callback end to end."
+}
