@@ -81,9 +81,6 @@ def check_col(col: str):
         raise HTTPException(404, "Unknown collection")
 
 
-PUBLIC_CONTENT = {"profile", "formats", "centuries", "awards", "timeline", "ipl_seasons", "meta", "stories"}
-
-
 @api.get("/")
 async def root():
     return {"message": "King Kohli API"}
@@ -92,8 +89,6 @@ async def root():
 @api.get("/content/{col}")
 async def list_content(col: str, request: Request):
     check_col(col)
-    if col not in PUBLIC_CONTENT:
-        await require_user(request)
     params = dict(request.query_params)
     q = params.pop("q", None)
     sort = params.pop("sort", None)
@@ -132,10 +127,8 @@ async def list_content(col: str, request: Request):
 
 
 @api.get("/content/{col}/{item_id}")
-async def get_content(col: str, item_id: str, request: Request):
+async def get_content(col: str, item_id: str):
     check_col(col)
-    if col not in PUBLIC_CONTENT:
-        await require_user(request)
     doc = await db[col].find_one({"id": item_id}, {"_id": 0})
     if not doc:
         raise HTTPException(404, "Not found")
@@ -143,8 +136,7 @@ async def get_content(col: str, item_id: str, request: Request):
 
 
 @api.get("/search")
-async def search(q: str, request: Request):
-    await require_user(request)
+async def search(q: str):
     if len(q.strip()) < 2:
         return {"results": []}
     rx = {"$regex": re.escape(q.strip()), "$options": "i"}

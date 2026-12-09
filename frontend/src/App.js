@@ -80,24 +80,6 @@ const NotFound = () => (
   </div>
 );
 
-function ProtectedRoute({ children }) {
-  const { user, loading, login } = useAuth();
-  if (loading) return <Loader />;
-  if (!user) {
-    return (
-      <div data-testid="login-required" className="force-dark grid min-h-[72vh] place-items-center px-5 py-24">
-        <div className="glass max-w-lg rounded-lg p-8 text-center">
-          <p className="eyebrow">Member access</p>
-          <h1 className="display mt-4 text-4xl text-white">Sign in to continue</h1>
-          <p className="mt-4 font-serif text-xl italic text-ink/80">Sign in with Google to explore the Viratverse archive and keep your quiz progress and watchlist.</p>
-          <button onClick={login} className="btn-solid mt-8" data-testid="login-required-btn">Sign in with Google</button>
-        </div>
-      </div>
-    );
-  }
-  return children;
-}
-
 function Shell() {
   const loc = useLocation();
   const [search, setSearch] = useState(false);
@@ -114,8 +96,7 @@ function Shell() {
             <Routes location={loc}>
               {ROUTES.map(([path, C, props]) => {
                 const page = <C {...(props || {})} />;
-                const element = path === "/" || path === "/admin" ? page : <ProtectedRoute>{page}</ProtectedRoute>;
-                return <Route key={path} path={path} element={element} />;
+                return <Route key={path} path={path} element={page} />;
               })}
               <Route path="*" element={<NotFound />} />
             </Routes>

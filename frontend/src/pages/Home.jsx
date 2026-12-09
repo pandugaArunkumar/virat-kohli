@@ -13,14 +13,14 @@ const CTAS = [["Explore His Legacy", "/biography"], ["Career Statistics", "/care
 
 function Hero() {
   return (
-    <section className="force-dark relative h-[100svh] min-h-[640px] overflow-hidden" data-testid="home-hero">
+    <section className="force-dark relative h-[100svh] min-h-[560px] overflow-hidden sm:min-h-[640px]" data-testid="home-hero">
       <motion.img initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 3, ease: "easeOut" }} src={`${process.env.PUBLIC_URL}/virat1.avif`} alt="Virat Kohli celebrating his century at Trent Bridge, 2018" style={{ objectPosition: "60% 25%", filter: "brightness(.62) contrast(1.08) saturate(.8)" }} className="absolute inset-0 h-full w-full object-cover" />
       <PhotoCredit src={IMG.hero} />
       <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-[#050505]/60" />
       <div className="animate-smoke absolute -inset-x-1/4 bottom-0 h-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12),transparent_60%)] blur-2xl" />
       <Particles count={70} />
       <motion.span initial={{ opacity: 0 }} animate={{ opacity: 0.09 }} transition={{ duration: 2 }} className="display pointer-events-none absolute -right-10 top-10 select-none text-[48vw] leading-none text-transparent [-webkit-text-stroke:2px_#D4AF37] lg:text-[34vw]">18</motion.span>
-      <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-end px-5 pb-20 lg:px-10">
+      <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-end px-4 pb-16 sm:px-5 sm:pb-20 lg:px-10">
         <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="eyebrow">VIRATVERSE · 18 is not just a number. It is a legacy.</motion.p>
         <motion.h1 initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2, ease: [0.2, 0.8, 0.2, 1] }} className="display mt-4 text-[17vw] text-white drop-shadow-2xl sm:text-[13vw] lg:text-[10rem]" data-testid="hero-title">
           Virat <span className="gold-text">Kohli</span>
@@ -29,7 +29,7 @@ function Hero() {
           {WORDS.map((w, i) => <motion.span key={w} initial={{ opacity: 0, y: 20, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 0.9 + i * 0.45, duration: 0.7 }} className={i === 2 ? "gold-text" : ""}>{w}</motion.span>)}
         </div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.3 }} className="mt-10 flex flex-wrap gap-3">
-          {CTAS.map(([l, to], i) => <Link key={to} to={to} data-testid={`hero-cta-${to.slice(1)}`} className={i === 0 ? "btn-solid" : "btn-gold"}>{l} <ArrowRight size={14} /></Link>)}
+          {CTAS.map(([l, to], i) => <Link key={to} to={to} data-testid={`hero-cta-${to.slice(1)}`} className={`${i === 0 ? "btn-solid" : "btn-gold"} home-hero-cta`}>{l} <ArrowRight size={14} /></Link>)}
         </motion.div>
       </div>
     </section>

@@ -33,11 +33,11 @@ export function Footer() {
   const { items } = useContent("meta");
   const meta = items[0];
   return (
-    <footer className="relative border-t border-line/10 px-5 py-16 lg:px-10" data-testid="site-footer">
+    <footer className="relative border-t border-line/10 px-4 py-12 sm:px-5 sm:py-16 lg:px-10" data-testid="site-footer">
       <div className="mx-auto grid max-w-[1500px] gap-10 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="display text-6xl"><span className="gold-text">VIRAT</span><span className="text-rcb">VERSE</span></p>
-          <p className="mt-4 font-serif text-2xl italic text-ink/80">18 is not just a number. It is a legacy.</p>
+          <p className="display text-4xl sm:text-6xl"><span className="gold-text">VIRAT</span><span className="text-rcb">VERSE</span></p>
+          <p className="mt-4 font-serif text-xl italic text-ink/80 sm:text-2xl">18 is not just a number. It is a legacy.</p>
           <p className="mt-6 max-w-lg text-sm text-dim">An independent fan archive. Not affiliated with Virat Kohli, BCCI, ICC, IPL or RCB. Statistics are compiled from public sources (ESPNcricinfo, ICC, IPL, Wikipedia) and, when configured, auto-synced from CricketData.org; values we could not verify are labelled “Not verified”. Photographs are real, freely licensed images from Wikimedia Commons, credited on each image and in the Gallery.</p>
           <SyncBadge />
         </div>

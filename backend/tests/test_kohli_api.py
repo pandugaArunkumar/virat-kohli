@@ -50,6 +50,18 @@ class TestContent:
         r = s.get(f"{BASE_URL}/api/content/stories/mcg-2022")
         assert r.status_code == 200 and r.json()["id"] == "mcg-2022"
 
+    def test_guest_can_browse_all_content(self, s):
+        collections = [
+            "profile", "formats", "captaincy", "captaincy_series", "timeline", "bio_sections",
+            "family", "ipl_seasons", "centuries", "fifties", "innings", "awards", "records",
+            "tournaments", "iconic", "partnerships", "videos", "gallery", "quiz", "fitness",
+            "mindset", "jerseys", "domestic", "meta", "stories",
+        ]
+        for collection in collections:
+            response = s.get(f"{BASE_URL}/api/content/{collection}")
+            assert response.status_code == 200, collection
+            assert {"items", "total"} <= response.json().keys(), collection
+
     def test_unknown_col(self, s):
         assert s.get(f"{BASE_URL}/api/content/nope").status_code == 404
 
@@ -109,7 +121,7 @@ class TestAdmin:
 # Auth + fan API
 class TestFan:
     def test_unauth(self, s):
-        # guests: /auth/me -> 200 null; protected routes still 401
+        # Guests can browse the archive but account-specific fan data stays private.
         r = s.get(f"{BASE_URL}/api/auth/me")
         assert r.status_code == 200 and r.json() is None
         assert s.get(f"{BASE_URL}/api/auth/me", headers={"Authorization": "Bearer bogus"}).json() is None

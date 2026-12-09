@@ -37,7 +37,7 @@ export function PageHero({ eyebrow, title, subtitle, image, tone = "dark", child
       <div className="relative mx-auto w-full max-w-[1500px] px-5 pb-14 lg:px-10">
         <Breadcrumbs extra={crumb} />
         {eyebrow && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="eyebrow mt-8">{eyebrow}</motion.p>}
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }} className="display mt-4 max-w-5xl text-5xl text-white sm:text-6xl lg:text-7xl" data-testid="page-title">{title}</motion.h1>
+        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }} className="display mt-4 max-w-5xl text-[clamp(2.25rem,11vw,3.75rem)] text-white sm:text-6xl lg:text-7xl" data-testid="page-title">{title}</motion.h1>
         {subtitle && <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className="mt-5 max-w-2xl font-serif text-xl italic text-white/80 md:text-2xl">{subtitle}</motion.p>}
         {children}
       </div>
@@ -46,7 +46,7 @@ export function PageHero({ eyebrow, title, subtitle, image, tone = "dark", child
 }
 
 export const Section = ({ eyebrow, title, children, className = "", id, action }) => (
-  <section id={id} className={`mx-auto max-w-[1500px] px-5 py-16 lg:px-10 lg:py-24 ${className}`}>
+  <section id={id} className={`mx-auto max-w-[1500px] px-4 py-12 sm:px-5 sm:py-16 lg:px-10 lg:py-24 ${className}`}>
     {(eyebrow || title) && (
       <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>{eyebrow && <p className="eyebrow">{eyebrow}</p>}{title && <h2 className="display mt-3 text-3xl sm:text-4xl lg:text-5xl">{title}</h2>}</div>
