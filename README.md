@@ -32,3 +32,5 @@ The frontend proxy keeps API calls and the session cookie on the frontend origin
 - MongoDB for archive content and member data (via a Vercel Marketplace integration in production)
 
 Local environment files, databases, logs, build outputs, and dependencies are excluded from Git.
+
+## Direct Website link : https://viratverse-delta.vercel.app/
